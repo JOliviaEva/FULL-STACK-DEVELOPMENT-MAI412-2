@@ -7,9 +7,9 @@ const Feedback = require('../models/Feedback');
 const Listen = require('../models/Listen');
 const { buildTracks, mulberry32 } = require('./seedData');
 
-const DEMO = { name: 'Demo Listener', email: 'demo@sonora.app', password: 'demo1234' };
+const DEMO = { name: 'Olivia Evangeline John', email: 'olivia@sonora.app', password: 'olivia123' };
 
-async function seedDemoUser(tracks) {
+async function seedMainUser(tracks) {
   const rand = mulberry32(7);
   const byGenre = (...genres) => tracks.filter((t) => genres.includes(t.genre));
   const pickN = (list, n) => [...list].sort(() => rand() - 0.5).slice(0, n);
@@ -87,17 +87,24 @@ async function seedDemoUser(tracks) {
 async function seedAll() {
   await Promise.all([Track, User, Playlist, Tag, Folder, Feedback, Listen].map((M) => M.deleteMany({})));
   const tracks = await Track.insertMany(buildTracks());
-  const { listens } = await seedDemoUser(tracks);
+  const { listens } = await seedMainUser(tracks);
   return { tracks: tracks.length, listens };
 }
 
 // Runs on server start: only seeds when the catalogue is empty
 async function seedIfEmpty() {
   const count = await Track.countDocuments();
-  if (count > 0) return;
-  console.log('… Empty database detected, seeding catalogue and demo account');
-  const r = await seedAll();
-  console.log(`✔ Seeded ${r.tracks} tracks and ${r.listens} demo listens`);
+  if (count === 0) {
+    console.log('Empty database, adding the song catalogue and Olivia\'s account');
+    const r = await seedAll();
+    console.log(`Seeded ${r.tracks} tracks and ${r.listens} listens`);
+    return;
+  }
+  // Catalogue exists but the account doesn't (e.g. an older database) -> add it
+  if (!(await User.exists({ email: DEMO.email }))) {
+    await seedMainUser(await Track.find());
+    console.log(`Added account ${DEMO.email}`);
+  }
 }
 
 module.exports = { seedAll, seedIfEmpty, DEMO };

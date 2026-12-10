@@ -8,10 +8,10 @@ const PORT = process.env.PORT || 5000;
 (async () => {
   try {
     await connectDB();
-    await seedIfEmpty(); // fills the catalogue + demo account on first run
+    await seedIfEmpty(); // fills the catalogue + Olivia's account on first run
     app.listen(PORT, () => {
       console.log(`✔ Sonora API running on http://localhost:${PORT}`);
-      console.log('  Demo login: demo@sonora.app / demo1234');
+      console.log('  Login: olivia@sonora.app / olivia123');
     });
   } catch (err) {
     console.error('✖ Failed to start server:', err.message);

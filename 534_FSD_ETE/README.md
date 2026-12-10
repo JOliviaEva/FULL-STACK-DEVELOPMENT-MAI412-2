@@ -16,19 +16,20 @@ Full-stack app: **React + Tailwind** (frontend), **Node.js + Express** (REST API
 Start MongoDB, then:
 ```bash
 cd 534_FSD_ETE
-npm run install:all     # installs root, backend and frontend packages
-npm run seed            # optional: resets DB with demo data
-npm run backend         # terminal 1 -> http://localhost:5000
-npm run frontend        # terminal 2 -> http://localhost:5173
+npm run install:all     # first time only
+npm run dev             # starts backend (5000) AND frontend (5173) together
 ```
-Demo login: **demo@sonora.app / demo1234** · Landing page: http://localhost:5173/landing.html
+Open http://localhost:5173 · Login: **olivia@sonora.app / olivia123** · Landing page: http://localhost:5173/landing.html
+
+`npm run seed` resets the database. The frontend needs the backend running: "ECONNREFUSED" in the Vite terminal means the backend is not started.
 
 ## Deploy on Vercel
 1. Create a free **MongoDB Atlas** cluster, allow access from `0.0.0.0/0`, copy the connection string.
 2. Push the repo to GitHub → Vercel → **Add New Project** → import the repo.
 3. Set **Root Directory** = `534_FSD_ETE` (build settings are read from `vercel.json`).
 4. Add environment variables: `MONGO_URI` (Atlas string) and `JWT_SECRET` (any long random text).
-5. Deploy. The database is seeded automatically on the first API request.
+5. Deploy, then open `https://<your-app>.vercel.app/api/health`. It should say `"db":"connected"`. If it shows an error, the message says what to fix (missing MONGO_URI, wrong password or Atlas IP access).
+6. The database is filled automatically on the first request. Log in with olivia@sonora.app / olivia123.
 
 Or with the CLI: `cd 534_FSD_ETE && npx vercel` (then `npx vercel --prod`).
 

@@ -37,7 +37,7 @@ export default function AuthLayout({ children }) {
               ))}
             </ul>
           </div>
-          <p className="text-xs text-white/50">All artists and songs on Sonora are fictional demo content.</p>
+          <p className="text-xs text-white/50">All artists and songs on Sonora are fictional.</p>
         </div>
       </div>
 

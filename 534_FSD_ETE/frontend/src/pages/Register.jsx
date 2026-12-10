@@ -107,7 +107,7 @@ export default function Register() {
               {values.terms && <Check className="size-3.5 stroke-[3]" />}
             </span>
           </span>
-          <span>I agree to the Sonora terms and understand this is a student demo project.</span>
+          <span>I agree to the Sonora terms and understand this is a student project.</span>
         </label>
         {err('terms') && <p className="-mt-3 text-xs font-medium text-danger">{errors.terms}</p>}
 

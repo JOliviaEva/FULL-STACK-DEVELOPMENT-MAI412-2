@@ -8,7 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { validateLogin } from '../lib/validate';
 
-const DEMO = { email: 'demo@sonora.app', password: 'demo1234' };
+const QUICK = { email: 'olivia@sonora.app', password: 'olivia123' };
 
 export default function Login() {
   const { login } = useAuth();
@@ -61,10 +61,10 @@ export default function Login() {
         size="lg"
         icon={Headphones}
         className="mt-8 w-full"
-        onClick={() => { setValues(DEMO); submit(DEMO); }}
+        onClick={() => { setValues(QUICK); submit(QUICK); }}
         disabled={loading}
       >
-        Continue with demo account
+        Continue as Olivia
       </Button>
 
       <div className="my-7 flex items-center gap-4 text-xs font-bold uppercase tracking-wider text-faint">
