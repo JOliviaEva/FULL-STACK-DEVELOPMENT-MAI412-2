@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <title>Sonora – Music, organised</title>
+  <link rel="stylesheet" href="/src/landing/landing.css" />
+</head>
+<body class="bg-black text-white antialiased">
+  <!-- Navigation bar -->
+  <header class="sticky top-0 z-40 bg-black/80 backdrop-blur">
+    <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+      <a href="/landing.html" class="flex items-center gap-2 text-xl font-extrabold"><img src="/logo.svg" class="size-8" alt="" /> Sonora</a>
+      <ul id="navLinks" class="absolute inset-x-0 top-16 hidden flex-col gap-4 bg-black p-5 md:static md:flex md:flex-row md:items-center md:gap-8 md:bg-transparent md:p-0">
+        <li><a href="#features" class="font-semibold text-neutral-300 hover:text-white">Features</a></li>
+        <li><a href="#trending" class="font-semibold text-neutral-300 hover:text-white">Trending</a></li>
+        <li><a href="#signup" class="font-semibold text-neutral-300 hover:text-white">Sign up</a></li>
+        <li><a href="/" class="rounded-full bg-white px-5 py-2 font-bold text-black hover:scale-105 inline-block">Open Web Player</a></li>
+      </ul>
+      <button id="menuBtn" class="md:hidden rounded p-2 text-2xl" aria-label="Open menu" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero header -->
+    <section class="bg-[radial-gradient(ellipse_at_top,#1ed76040,transparent_60%)] px-5 py-24 text-center">
+      <h1 class="mx-auto max-w-3xl text-5xl font-extrabold tracking-tighter md:text-7xl">Your music, finally organised.</h1>
+      <p class="mx-auto mt-6 max-w-xl text-lg text-neutral-300">Smart folders, tags, bulk actions and recommendations that tell you <em>why</em>.</p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <a href="#signup" class="rounded-full bg-[#1ed760] px-8 py-3.5 font-bold text-black hover:scale-105">Get Sonora free</a>
+        <a href="/" class="rounded-full border border-white/40 px-8 py-3.5 font-bold hover:border-white">Log in</a>
+      </div>
+      <p id="stats" class="mt-8 text-sm text-neutral-400">Loading catalogue stats…</p>
+    </section>
+
+    <!-- Features grid (cards) -->
+    <section id="features" class="mx-auto max-w-6xl px-5 py-16">
+      <h2 class="text-3xl font-extrabold tracking-tight">Why Sonora?</h2>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="rounded-xl bg-neutral-900 p-6"><p class="text-3xl">🗂️</p><h3 class="mt-3 text-lg font-bold">Smart folders</h3><p class="mt-1 text-sm text-neutral-400">Folders that fill themselves using your tags.</p></article>
+        <article class="rounded-xl bg-neutral-900 p-6"><p class="text-3xl">✅</p><h3 class="mt-3 text-lg font-bold">Bulk actions</h3><p class="mt-1 text-sm text-neutral-400">Move, tag, pin or delete many playlists at once.</p></article>
+        <article class="rounded-xl bg-neutral-900 p-6"><p class="text-3xl">💡</p><h3 class="mt-3 text-lg font-bold">"Why this?"</h3><p class="mt-1 text-sm text-neutral-400">Every recommendation explains itself, and you control your taste profile.</p></article>
+      </div>
+    </section>
+
+    <!-- Trending (fetched from the API as JSON) -->
+    <section id="trending" class="mx-auto max-w-6xl px-5 py-16">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="text-3xl font-extrabold tracking-tight">Trending on Sonora</h2>
+        <div id="genreFilters" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div id="trendingGrid" class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6"></div>
+    </section>
+
+    <!-- Sign-up form with validation -->
+    <section id="signup" class="mx-auto max-w-md px-5 py-16">
+      <h2 class="text-center text-3xl font-extrabold tracking-tight">Create your free account</h2>
+      <form id="signupForm" novalidate class="mt-8 space-y-4">
+        <div>
+          <label for="name" class="mb-1 block text-sm font-bold">Name</label>
+          <input id="name" name="name" class="field" placeholder="Your name" />
+          <p class="error" data-for="name"></p>
+        </div>
+        <div>
+          <label for="email" class="mb-1 block text-sm font-bold">Email</label>
+          <input id="email" name="email" type="email" class="field" placeholder="you@example.com" />
+          <p class="error" data-for="email"></p>
+        </div>
+        <div>
+          <label for="password" class="mb-1 block text-sm font-bold">Password</label>
+          <input id="password" name="password" type="password" class="field" placeholder="At least 6 characters" />
+          <p class="error" data-for="password"></p>
+        </div>
+        <div>
+          <label for="confirm" class="mb-1 block text-sm font-bold">Confirm password</label>
+          <input id="confirm" name="confirm" type="password" class="field" placeholder="Repeat password" />
+          <p class="error" data-for="confirm"></p>
+        </div>
+        <button id="submitBtn" type="submit" class="w-full rounded-full bg-[#1ed760] py-3.5 font-bold text-black hover:scale-[1.02] disabled:opacity-60">Sign up</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 px-5 py-10 text-center text-sm text-neutral-500">
+    © <span id="year"></span> Sonora · 534 FSD ETE · All artists and songs are fictional.
+  </footer>
+
+  <div id="toasts" class="fixed inset-x-0 bottom-6 z-50 flex flex-col items-center gap-2 px-4"></div>
+  <script type="module" src="/src/landing/landing.js"></script>
+</body>
+</html>
